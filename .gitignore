@@ -128,3 +128,9 @@ dmypy.json
 # Pyre type checker
 .pyre/
 .Rproj.user
+
+#large files
+dbSnp153Common.bb
+bigBedToBed
+dbSNPCommon.
+snp_list.txt

@@ -13,7 +13,7 @@ This README is a work in progress. If you have specific questions about coloc_qt
 
 # Installation
 
-Clone the repository. The main interface to the pipeline is `./coloc_qtl.py`, but the scripts in `./src/` can all be run individually. Basically, after dowloading QTL data and a `.bed` file containing SNP information and running setup scripts, you will run `python3 ./coloc_qtl.py` (or make executable and run `./coloc_qtl.py`) with the appropriate option flags and arguments. Run `python3 ./coloc_qtl.py -h` to see descriptions of option flags.
+Clone the repository. The main interface to the pipeline is `./coloc_qtl.py`, but the scripts in `./src/` can all be run individually. Basically, after dowloading QTL data and a `.bed` file containing SNP information and running setup scripts, you will run `python3 ./coloc_qtl.py` (or make executable and run `./coloc_qtl.py`).
 
 ## dbSNP .bed file
 
@@ -45,33 +45,16 @@ TOPMed QTL results do not come with significant QTLs. You will need to subset th
 
 1. Format SNP reference file
 
-Create a SNP reference text file. Example command-line code below.
+Create a SNP reference text file. Example command-line code below. (Make sure bigBedToBed is executable.)
 
 ```
-bigBedToBed dbSNP153Common.bb dbSNPCommon.bed
+./bigBedToBed dbSnp153Common.bb dbSNPCommon.bed
 
-./src/write_dbsnp_common_list.R \
+Rscript ./src/common/write_dbsnp_common_list.R \
     -f dbSNPCommon.bed \
     -o snp_list.txt
 ```
 
-2. Run ./coloc_qtl.py with appropriate arguments. Minimal example for using TOPMed QTLs with a continuous outcome below, but please run `./coloc_qtl.py` to see help messages and default values for each argument.
+2. Add appropriate values to the variables listed in ./propertires.py, then, run ./coloc_qtl.py.
 
-```
-./coloc_qtl.py \
-    --ref_file snp_list.txt \
-    --gwas_sumstats [your GWAS Summary statistics file] \
-    --max_pval [highest GWAS pval for a variant to be checked for QTL activity. Recommended 1e-5 or lower] \ 
-    --topmed \
-    --eqtl_dir_topmed [directory with significant TOPMed eQTLs] \
-    --eqtl_all_dir_topmed [directory with all TOPMed eQTL sumstats] \
-    --out_prefix [directory for output] \
-    --snp_col [SNPID column in --gwas_sumstats file] \
-    --pval_col [pval column in --gwas_sumstats file] \
-    --maf_col [MAF column in --gwas_sumstats file] \
-    --beta_col [beta column in --gwas_sumstats file] \
-    --betasd_col [beta SE column in --gwas_sumstats file] \
-    --N [GWAS sample size] \
-    --phenotype_type 'quant' \
-    --phenotype_sd [SD of the GWAS outcome] 
 ```
