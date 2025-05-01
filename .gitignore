@@ -132,5 +132,5 @@ dmypy.json
 #large files
 dbSnp153Common.bb
 bigBedToBed
-dbSNPCommon.
+dbSNPCommon.bed
 snp_list.txt
