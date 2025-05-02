@@ -130,7 +130,13 @@ dmypy.json
 .Rproj.user
 
 #large files
+dbSNPCommon.bed
 dbSnp153Common.bb
 bigBedToBed
-dbSNPCommon.bed
-snp_list.txt
+tmp/coloc/snp_list.csv
+tmp/coloc/variant_list.csv
+tmp/coloc/qtls_gtex.txt
+data/snp_list.txt 
+tmp/coloc/qtls_gtex.txt
+
+
