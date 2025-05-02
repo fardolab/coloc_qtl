@@ -42,8 +42,17 @@ ROSMAP QTL summary statistics can be downloaded from https://mostafavilab.stat.u
 TOPMed QTL results do not come with significant QTLs. You will need to subset the nominal summary statistics to create a subset of significant QTLs in a separate directory with the same file names. I used a p-value threshold of 1e-5. Additionally, using the whole blood MAF $\ge 0.001$ is not recommended because coloc_qtl currently only works with common (MAF $\ge 0.01$) SNPs. 
 
 # Setup and running
+1. Install necessary Python/R packages
+-Python Packages (run from Terminal)
+    pip install -r ./requirements/requirements_python.txt
 
-1. Format SNP reference file
+-R Packages (run within R)
+    required_r_packages <- readLines("./requirements/requirements_r.txt")
+    new_r_packages <- required_r_packages[!(required_r_packages %in% installed.packages()[, "Package"])]
+    if (length(new_r_packages)) install.packages(new_r_packages)
+
+
+2. Format SNP reference file
 
 Create a SNP reference text file. Example command-line code below. (Make sure bigBedToBed is executable.)
 
@@ -52,9 +61,9 @@ Create a SNP reference text file. Example command-line code below. (Make sure bi
 
 Rscript ./src/common/write_dbsnp_common_list.R \
     -f dbSNPCommon.bed \
-    -o snp_list.txt
+    -o ./data/snp_list.txt
 ```
 
-2. Add appropriate values to the variables listed in ./propertires.py, then, run ./coloc_qtl.py.
+3. Add appropriate values to the variables listed in ./propertires.py, then, run ./coloc_qtl.py.
 
 ```
