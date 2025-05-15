@@ -15,11 +15,11 @@ parser.add_argument(
 )
 parser.add_argument(
     "--eqtl_dir", 
-    default=("/data_global/ROSMAP/xQTL_updated_data/sigeQTLs/")
+    default=("/home/its225/gemini2-7/gazelle_backup/data_global/ROSMAP/xQTL_updated_data/sigeQTLs/")
 )
 parser.add_argument(
     "--mqtl_dir", 
-    default=("/data_global/ROSMAP/xQTL_updated_data/sigmQTLs/")
+    default=("/home/its225/gemini2-7/gazelle_backup/data_global/ROSMAP/xQTL_updated_data/sigmQTLs/")
 )
 parser.add_argument('-o', '--outfile', default="./rosmap_qtl_test.txt")
 parser.add_argument('-p', '--pool', type=int, default=22)

@@ -11,7 +11,7 @@ library(argparse)
 # parse command-line args
 #---------------------------
 parser <- ArgumentParser()
-parser$add_argument("--ref_file", "-r", default = "./data/snp_list.txt")
+parser$add_argument("--ref_file", "-r", default = "data/snp_list.txt")
 parser$add_argument("--query_file", "-q")
 parser$add_argument("--snp_format", default = "rsID")
 parser$add_argument("--out", "-o", default = "./snp_query.csv")

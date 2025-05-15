@@ -133,10 +133,8 @@ dmypy.json
 dbSNPCommon.bed
 dbSnp153Common.bb
 bigBedToBed
-tmp/coloc/snp_list.csv
-tmp/coloc/variant_list.csv
-tmp/coloc/qtls_gtex.txt
+tmp/coloc/*
 data/snp_list.txt 
-tmp/coloc/qtls_gtex.txt
+properties_internal.py
 
 

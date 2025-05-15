@@ -284,7 +284,7 @@ if __name__ == '__main__':
         #    args.rosmap = True
         #    args.topmed = True
         #################################
-            
+        print()
                 
         if count > 10e4 and not properties_internal.max_pval:
             valid_choice = False
@@ -304,7 +304,7 @@ if __name__ == '__main__':
         extract_variant_ids_out = destination_folder + "variant_list.csv" #args.out_pref + "variant_list.csv"
         run_extract_variant_ids(
             gwas_sumstats, extract_variant_ids_out, properties_internal.snp_col,
-            properties_internal.chrom_col, properties_internal.snp_format, properties_internal.max_pval
+            properties_internal.chrom_col, properties_internal.snp_format, properties_internal.pval_col, properties_internal.max_pval
             
         )
         #args.gwas_sumstats, extract_variant_ids_out, args.snp_col,

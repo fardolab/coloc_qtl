@@ -63,7 +63,7 @@ results <- coloc.abf(
 
 # write output
 posteriors <- formatC(unname(results$summary))
-top_snp <- gwas$dataset[pvalues == min(pvalues), snp]
+top_snp <- gwas$dataset[pvalues == min(pvalues), snp[1]]
 gwas_top <- gwas$dataset[snp == top_snp]
 
 qtl_top <- qtl$dataset[snp == top_snp]

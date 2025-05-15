@@ -7,6 +7,9 @@ topmed = False  # Set to True if you want to use TOPMed dataset
 #A file path to your gwas summary statistics file
 gwas_sumstats = "/home/its225/gemini2-7/gazelle_backup/lmsh224/projects/np_phewas/shared/summary_stats_new/hs_Shade_2024.csv"
 
+#directory for coloc_qtl output
+#out_pref = "./output"
+
 # Extract_variant_ids args 
 #SNP column name in gwas_sumstats(could use panda instead)
 snp_col = "MarkerName"
@@ -27,9 +30,9 @@ ref_file = "./data/snp_list.txt"
 
 # find_qtls_gtex args
 #The directory path with GTEx significant eQTLs
-eqtl_dir_gtex = "/data_global/GTEx/GTEx_Analysis_v8_QTLs/GTEx_Analysis_v8_eQTL_Eur/eqtls/"
+eqtl_dir_gtex = "/home/its225/gemini2-7/gazelle_backup/data_global/GTEx/GTEx_Analysis_v8_QTLs/GTEx_Analysis_v8_eQTL_Eur/eqtls/"
 #The directory path with GTEx significant sQTLs
-sqtl_dir_gtex = "/data_global/GTEx/GTEx_Analysis_v8_QTLs/GTEx_Analysis_v8_sQTL_Eur/GTEx_Analysis_v8_sQTL_EUR/"
+sqtl_dir_gtex = "/home/its225/gemini2-7/gazelle_backup/data_global/GTEx/GTEx_Analysis_v8_QTLs/GTEx_Analysis_v8_sQTL_Eur/GTEx_Analysis_v8_sQTL_EUR/"
 #Number of threads to use for looking up significant QTLs
 pool = "1"
 
@@ -38,9 +41,9 @@ pool = "1"
 #Radius (basepairs) around top QTL to keep in subset, default = 2e5(200k)
 radius = "2e5"
 #The directory path with GTEx all eQTL results
-eqtl_all_dir_gtex = "/data_global/GTEx/GTEx_Analysis_v8_QTLs/GTEx_Analysis_v8_EUR_eQTL_all_associations/"
+eqtl_all_dir_gtex = "/home/its225/gemini2-7/gazelle_backup/data_global/GTEx/GTEx_Analysis_v8_QTLs/GTEx_Analysis_v8_EUR_eQTL_all_associations/"
 #The directory path with GTEx all sQTL results
-sqtl_all_dir_gtex = "/data_global/GTEx/GTEx_Analysis_v8_QTLs/GTEx_Analysis_v8_EUR_sQTL_all_associations/"
+sqtl_all_dir_gtex = "/home/its225/gemini2-7/gazelle_backup/data_global/GTEx/GTEx_Analysis_v8_QTLs/GTEx_Analysis_v8_EUR_sQTL_all_associations/"
 
 
 # find_qtls_rosmap args
@@ -62,7 +65,7 @@ eqtl_dir_topmed = "./data/topmed_qtl/"
 
 # qtls_sumstats_topmed_loop args
 # The directory path with ?
-eqtl_all_dir_topmed ="/data_global/TOPMed/Omics_qtl_summaries/rnaseq/freeze-1RNA/cis-eqtl/nominal/"
+eqtl_all_dir_topmed ="/home/its225/gemini2-7/gazelle_backup/data_global/TOPMed/Omics_qtl_summaries/rnaseq/freeze-1RNA/cis-eqtl/nominal/"
 
 # gwas_sumstats_loop args
 # MAF column in gwas_sumstats (could use pandas)
@@ -70,7 +73,7 @@ maf_col = "Freq1"
 # Beta column in gwas_sumstats (could use pandas)
 beta_col = "Effect"
 # Beta variance column in gwas_sumstats (could use pandas)
-#betavar_col = ""
+betavar_col = ""
 # Beta SE column in gwas_sumstats (could use pandas)
 betasd_col = "StdErr"
 # The path to the text file with individual phenotype data
@@ -78,16 +81,16 @@ phenotype_file = "/home/its225/gemini2-7/gazelle_backup/lmsh224/projects/np_phew
 # Type of GWAS phenotype, 'cc' (case/control) or 'quant' (quantitative)
 phenotype_type = "cc"
 # Phenotype column (if phenotype_file used) or phenotype name
-phenotype_col = "pheno"
+phenotype_col = "hs"
 # Case proportion (if phenotype_type = 'cc')
-#case_prop = ""
+case_prop = ""
 # Phenotype SD (if phenotype_type = 'quant')
-#phenotype_sd = ""
+phenotype_sd = ""
 # String for missing values in phenotype_file
 phenotype_na_string = "NA"
 # GWAS sample size (could use pandas)
-#N = ""
+N = ""
 
 # coloc_loop args
 # Prior probability a variant is associated with both GWAS and QTL phenotypes
-#p12 = "1e-5"
+p12 = "1e-5"
