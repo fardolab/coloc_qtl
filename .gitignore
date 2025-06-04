@@ -136,5 +136,9 @@ bigBedToBed
 tmp/coloc/*
 data/snp_list.txt 
 properties_internal.py
+tmp_original/*
+haQTL/*
+properties_internal_original.py
+properties_internal_oldold.py
 
 

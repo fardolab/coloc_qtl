@@ -7,27 +7,6 @@ import subprocess
 import properties_internal
 
 #####################################################################
-def get_user_option():
-    try:
-        option_map = {
-            "1":"all",
-            "2":"gtex",
-            "3":"rosmap",
-            "4":"topmed"
-        }
-        valid_option = False
-        while valid_option == False:
-            print("1.run colocalization using GTEx, ROSMAP, and TOPMed QTLs \n2.run colocalization using GTEx QTLs\n3.run colocalization using ROSMAP QTLs \n4.run colocalization using TOPMed QTLs")
-            user_option = input("Select one of the above options. (ex: 1): ")
-            user_option = user_option.strip()
-            if user_option in ["1","2","3","4"]:
-                return option_map[user_option]
-            else:
-                print("Invalid input. Please enter 1, 2, 3, or 4.")
-    except Exception as e:
-        print("Error at get_user_option() function")
-        raise e
-
 def update_properties_internal_value(variable, new_value):
     done = False
     while done == False:
@@ -284,7 +263,6 @@ if __name__ == '__main__':
         #    args.rosmap = True
         #    args.topmed = True
         #################################
-        print()
                 
         if count > 10e4 and not properties_internal.max_pval:
             valid_choice = False
@@ -323,146 +301,150 @@ if __name__ == '__main__':
         ##########################################
         #if args.gtex:
         ##########################################
-        if properties_internal.gtex == True:
-            find_qtls_gtex_out = destination_folder + "qtls_gtex.txt"#args.out_pref + "qtls_gtex.txt"
-            run_find_qtls_gtex(subset_snp_list_out, find_qtls_gtex_out, properties_internal.pool,
-                               properties_internal.eqtl_dir_gtex, properties_internal.sqtl_dir_gtex)
-            #subset_snp_list_out, find_qtls_gtex_out, args.pool,
-            #                   args.eqtl_dir_gtex, args.sqtl_dir_gtex
-            
-            tidy_qtls_gtex_out = destination_folder + "qtls_gtex_tidy.txt"#args.out_pref + "qtls_gtex_tidy.txt"
-            run_tidy_qtls_gtex(find_qtls_gtex_out, tidy_qtls_gtex_out)
-            
-            qtl_sumstats_gtex_loop_out = destination_folder + "GTEx/"#args.out_pref + "GTEx/"
-            if not os.path.exists(qtl_sumstats_gtex_loop_out):
-                os.makedirs(qtl_sumstats_gtex_loop_out)
-            
-            run_qtl_sumstats_gtex_loop(
-                tidy_qtls_gtex_out, qtl_sumstats_gtex_loop_out,
-                properties_internal.radius, properties_internal.eqtl_all_dir_gtex, properties_internal.sqtl_all_dir_gtex
-            )
-            #tidy_qtls_gtex_out, qtl_sumstats_gtex_loop_out,
-            #args.radius, args.eqtl_all_dir_gtex, args.sqtl_all_dir_gtex
-            
-            run_gwas_sumstats_loop(
-                gwas_sumstats, gwas_sumstats_loop_out_dir + "gwas",
-                tidy_qtls_gtex_out, "chr_bp_ref_alt_b38",
-                "variant_id", "chr", properties_internal.ref_file, properties_internal.radius, properties_internal.snp_format,
-                properties_internal.maf_col, properties_internal.pval_col, properties_internal.snp_col, properties_internal.beta_col,
-                properties_internal.betavar_col, properties_internal.betasd_col, properties_internal.phenotype_file,
-                properties_internal.phenotype_type, properties_internal.phenotype_col, properties_internal.case_prop,
-                properties_internal.phenotype_sd, properties_internal.phenotype_na_string, properties_internal.N
-            )
-            #args.gwas_sumstats, gwas_sumstats_loop_out_dir + "gwas",
-            #    tidy_qtls_gtex_out, "chr_bp_ref_alt_b38",
-            #    "variant_id", "chr", args.ref_file, args.radius, args.snp_format,
-            #    args.maf_col, args.pval_col, args.snp_col, args.beta_col,
-            #    args.betavar_col, args.betasd_col, args.phenotype_file,
-            #    args.phenotype_type, args.phenotype_col, args.case_prop,
-            #    args.phenotype_sd, args.phenotype_na_string, args.N
-            
-            coloc_loop_out = destination_folder + "coloc_results.txt"#args.out_pref + "coloc_results.txt"
-            run_coloc_loop(gwas_sumstats_loop_out_dir, qtl_sumstats_gtex_loop_out,
-                           "chr_bp_ref_alt_b38", properties_internal.p12, coloc_loop_out)
-            #gwas_sumstats_loop_out_dir, qtl_sumstats_gtex_loop_out,
-            #               "chr_bp_ref_alt_b38", args.p12, coloc_loop_out
+        if properties_internal.haqtl == True:
+            print("haqtl!")
         
-        #####################################################
-        #if args.rosmap:
-        if properties_internal.rosmap == True:
-        #####################################################
-            find_qtls_rosmap_out = destination_folder + "qtls_rosmap.txt"#args.out_pref + "qtls_rosmap.txt"
-            run_find_qtls_rosmap(subset_snp_list_out, find_qtls_rosmap_out,
-                                 properties_internal.pool, properties_internal.eqtl_dir_rosmap,
-                                 properties_internal.mqtl_dir_rosmap)
-            #subset_snp_list_out, find_qtls_rosmap_out,
-            #                     args.pool, args.eqtl_dir_rosmap,
-            #                     args.mqtl_dir_rosmap
+        else:
+            if properties_internal.gtex == True:
+                find_qtls_gtex_out = destination_folder + "qtls_gtex.txt"#args.out_pref + "qtls_gtex.txt"
+                run_find_qtls_gtex(subset_snp_list_out, find_qtls_gtex_out, properties_internal.pool,
+                                   properties_internal.eqtl_dir_gtex, properties_internal.sqtl_dir_gtex)
+                #subset_snp_list_out, find_qtls_gtex_out, args.pool,
+                #                   args.eqtl_dir_gtex, args.sqtl_dir_gtex
+                
+                tidy_qtls_gtex_out = destination_folder + "qtls_gtex_tidy.txt"#args.out_pref + "qtls_gtex_tidy.txt"
+                run_tidy_qtls_gtex(find_qtls_gtex_out, tidy_qtls_gtex_out)
+                
+                qtl_sumstats_gtex_loop_out = destination_folder + "GTEx/"#args.out_pref + "GTEx/"
+                if not os.path.exists(qtl_sumstats_gtex_loop_out):
+                    os.makedirs(qtl_sumstats_gtex_loop_out)
+                
+                run_qtl_sumstats_gtex_loop(
+                    tidy_qtls_gtex_out, qtl_sumstats_gtex_loop_out,
+                    properties_internal.radius, properties_internal.eqtl_all_dir_gtex, properties_internal.sqtl_all_dir_gtex
+                )
+                #tidy_qtls_gtex_out, qtl_sumstats_gtex_loop_out,
+                #args.radius, args.eqtl_all_dir_gtex, args.sqtl_all_dir_gtex
+                
+                run_gwas_sumstats_loop(
+                    gwas_sumstats, gwas_sumstats_loop_out_dir + "gwas",
+                    tidy_qtls_gtex_out, "chr_bp_ref_alt_b38",
+                    "variant_id", "chr", properties_internal.ref_file, properties_internal.radius, properties_internal.snp_format,
+                    properties_internal.maf_col, properties_internal.pval_col, properties_internal.snp_col, properties_internal.beta_col,
+                    properties_internal.betavar_col, properties_internal.betasd_col, properties_internal.phenotype_file,
+                    properties_internal.phenotype_type, properties_internal.phenotype_col, properties_internal.case_prop,
+                    properties_internal.phenotype_sd, properties_internal.phenotype_na_string, properties_internal.N
+                )
+                #args.gwas_sumstats, gwas_sumstats_loop_out_dir + "gwas",
+                #    tidy_qtls_gtex_out, "chr_bp_ref_alt_b38",
+                #    "variant_id", "chr", args.ref_file, args.radius, args.snp_format,
+                #    args.maf_col, args.pval_col, args.snp_col, args.beta_col,
+                #    args.betavar_col, args.betasd_col, args.phenotype_file,
+                #    args.phenotype_type, args.phenotype_col, args.case_prop,
+                #    args.phenotype_sd, args.phenotype_na_string, args.N
+                
+                coloc_loop_out = destination_folder + "coloc_results.txt"#args.out_pref + "coloc_results.txt"
+                run_coloc_loop(gwas_sumstats_loop_out_dir, qtl_sumstats_gtex_loop_out,
+                               "chr_bp_ref_alt_b38", properties_internal.p12, coloc_loop_out)
+                #gwas_sumstats_loop_out_dir, qtl_sumstats_gtex_loop_out,
+                #               "chr_bp_ref_alt_b38", args.p12, coloc_loop_out
             
-            tidy_qtls_rosmap_out = destination_folder  + "qtls_rosmap_tidy.txt" #args.out_pref + "qtls_rosmap_tidy.txt"
-            run_tidy_qtls_rosmap(find_qtls_rosmap_out, tidy_qtls_rosmap_out)
+            #####################################################
+            #if args.rosmap:
+            if properties_internal.rosmap == True:
+            #####################################################
+                find_qtls_rosmap_out = destination_folder + "qtls_rosmap.txt"#args.out_pref + "qtls_rosmap.txt"
+                run_find_qtls_rosmap(subset_snp_list_out, find_qtls_rosmap_out,
+                                     properties_internal.pool, properties_internal.eqtl_dir_rosmap,
+                                     properties_internal.mqtl_dir_rosmap)
+                #subset_snp_list_out, find_qtls_rosmap_out,
+                #                     args.pool, args.eqtl_dir_rosmap,
+                #                     args.mqtl_dir_rosmap
+                
+                tidy_qtls_rosmap_out = destination_folder  + "qtls_rosmap_tidy.txt" #args.out_pref + "qtls_rosmap_tidy.txt"
+                run_tidy_qtls_rosmap(find_qtls_rosmap_out, tidy_qtls_rosmap_out)
+                
+                qtl_sumstats_rosmap_loop_out = destination_folder + "ROSMAP/" #args.out_pref + "ROSMAP/"
+                if not os.path.exists(qtl_sumstats_rosmap_loop_out):
+                    os.makedirs(qtl_sumstats_rosmap_loop_out)
+                
+                run_qtl_sumstats_rosmap_loop(
+                    tidy_qtls_rosmap_out, qtl_sumstats_rosmap_loop_out,
+                    properties_internal.radius, properties_internal.eqtl_all_rosmap_dir, properties_internal.mqtl_all_rosmap_dir
+                )
+                #tidy_qtls_rosmap_out, qtl_sumstats_rosmap_loop_out,
+                #    args.radius, args.eqtl_all_rosmap_dir, args.mqtl_all_rosmap_dir
+                
+                run_gwas_sumstats_loop(
+                    gwas_sumstats, gwas_sumstats_loop_out_dir + "gwas",
+                    tidy_qtls_rosmap_out, "rsID",
+                    "rsID", "chr", properties_internal.ref_file, properties_internal.radius, properties_internal.snp_format,
+                    properties_internal.maf_col, properties_internal.pval_col, properties_internal.snp_col, properties_internal.beta_col,
+                    properties_internal.betavar_col, properties_internal.betasd_col, properties_internal.phenotype_file,
+                    properties_internal.phenotype_type, properties_internal.phenotype_col, properties_internal.case_prop,
+                    properties_internal.phenotype_sd, properties_internal.phenotype_na_string, properties_internal.N
+                )
+                #args.gwas_sumstats, gwas_sumstats_loop_out_dir + "gwas",
+                #    tidy_qtls_rosmap_out, "rsID",
+                #    "rsID", "chr", args.ref_file, args.radius, args.snp_format,
+                #    args.maf_col, args.pval_col, args.snp_col, args.beta_col,
+                #    args.betavar_col, args.betasd_col, args.phenotype_file,
+                #    args.phenotype_type, args.phenotype_col, args.case_prop,
+                #    args.phenotype_sd, args.phenotype_na_string, args.N
+                
+                coloc_loop_out = destination_folder + "coloc_results.txt"#args.out_pref + "coloc_results.txt"
+                run_coloc_loop(gwas_sumstats_loop_out_dir, qtl_sumstats_rosmap_loop_out,
+                               "rsID", properties_internal.p12, coloc_loop_out)
+                #gwas_sumstats_loop_out_dir, qtl_sumstats_rosmap_loop_out,
+                #               "rsID", args.p12, coloc_loop_out
             
-            qtl_sumstats_rosmap_loop_out = destination_folder + "ROSMAP/" #args.out_pref + "ROSMAP/"
-            if not os.path.exists(qtl_sumstats_rosmap_loop_out):
-                os.makedirs(qtl_sumstats_rosmap_loop_out)
             
-            run_qtl_sumstats_rosmap_loop(
-                tidy_qtls_rosmap_out, qtl_sumstats_rosmap_loop_out,
-                properties_internal.radius, properties_internal.eqtl_all_rosmap_dir, properties_internal.mqtl_all_rosmap_dir
-            )
-            #tidy_qtls_rosmap_out, qtl_sumstats_rosmap_loop_out,
-            #    args.radius, args.eqtl_all_rosmap_dir, args.mqtl_all_rosmap_dir
-            
-            run_gwas_sumstats_loop(
-                gwas_sumstats, gwas_sumstats_loop_out_dir + "gwas",
-                tidy_qtls_rosmap_out, "rsID",
-                "rsID", "chr", properties_internal.ref_file, properties_internal.radius, properties_internal.snp_format,
-                properties_internal.maf_col, properties_internal.pval_col, properties_internal.snp_col, properties_internal.beta_col,
-                properties_internal.betavar_col, properties_internal.betasd_col, properties_internal.phenotype_file,
-                properties_internal.phenotype_type, properties_internal.phenotype_col, properties_internal.case_prop,
-                properties_internal.phenotype_sd, properties_internal.phenotype_na_string, properties_internal.N
-            )
-            #args.gwas_sumstats, gwas_sumstats_loop_out_dir + "gwas",
-            #    tidy_qtls_rosmap_out, "rsID",
-            #    "rsID", "chr", args.ref_file, args.radius, args.snp_format,
-            #    args.maf_col, args.pval_col, args.snp_col, args.beta_col,
-            #    args.betavar_col, args.betasd_col, args.phenotype_file,
-            #    args.phenotype_type, args.phenotype_col, args.case_prop,
-            #    args.phenotype_sd, args.phenotype_na_string, args.N
-            
-            coloc_loop_out = destination_folder + "coloc_results.txt"#args.out_pref + "coloc_results.txt"
-            run_coloc_loop(gwas_sumstats_loop_out_dir, qtl_sumstats_rosmap_loop_out,
-                           "rsID", properties_internal.p12, coloc_loop_out)
-            #gwas_sumstats_loop_out_dir, qtl_sumstats_rosmap_loop_out,
-            #               "rsID", args.p12, coloc_loop_out
-        
-        
-        #######################################################
-        #if args.topmed:
-        if properties_internal.topmed == True:
-        #######################################################
-            find_qtls_topmed_out = destination_folder + "qtls_topmed.txt"#args.out_pref + "qtls_topmed.txt"
-            run_find_qtls_topmed(subset_snp_list_out, find_qtls_topmed_out,
-                                 properties_internal.pool, properties_internal.eqtl_dir_topmed)
-            #subset_snp_list_out, find_qtls_topmed_out,
-            #                     args.pool, args.eqtl_dir_topmed
-            
-            tidy_qtls_topmed_out = destination_folder + "qtls_topmed_tidy.txt"#args.out_pref + "qtls_topmed_tidy.txt"
-            run_tidy_qtls_topmed(find_qtls_topmed_out, tidy_qtls_topmed_out)
-            
-            qtl_sumstats_topmed_loop_out = destination_folder + "TOPMed/"#args.out_pref + "TOPMed/"
-            if not os.path.exists(qtl_sumstats_topmed_loop_out):
-                os.makedirs(qtl_sumstats_topmed_loop_out)
-            
-            run_qtl_sumstats_topmed_loop(
-                tidy_qtls_topmed_out, qtl_sumstats_topmed_loop_out,
-                properties_internal.radius, properties_internal.eqtl_all_dir_topmed
-            )
-            #tidy_qtls_topmed_out, qtl_sumstats_topmed_loop_out,
-             #   args.radius, args.eqtl_all_dir_topmed
-            
-            run_gwas_sumstats_loop(
-                gwas_sumstats, gwas_sumstats_loop_out_dir + "gwas",
-                tidy_qtls_topmed_out, "chr_bp_ref_alt",
-                "variant_id", "chr", properties_internal.ref_file, properties_internal.radius, properties_internal.snp_format,
-                properties_internal.maf_col, properties_internal.pval_col, properties_internal.snp_col, properties_internal.beta_col,
-                properties_internal.betavar_col, properties_internal.betasd_col, properties_internal.phenotype_file,
-                properties_internal.phenotype_type, properties_internal.phenotype_col, properties_internal.case_prop,
-                properties_internal.phenotype_sd, properties_internal.phenotype_na_string, properties_internal.N
-            )
-            #args.gwas_sumstats, gwas_sumstats_loop_out_dir + "gwas",
-            #    tidy_qtls_topmed_out, "chr_bp_ref_alt",
-            #    "variant_id", "chr", args.ref_file, args.radius, args.snp_format,
-            #    args.maf_col, args.pval_col, args.snp_col, args.beta_col,
-            #    args.betavar_col, args.betasd_col, args.phenotype_file,
-            #    args.phenotype_type, args.phenotype_col, args.case_prop,
-            #    args.phenotype_sd, args.phenotype_na_string, args.N
-            
-            coloc_loop_out = destination_folder + "coloc_results.txt"#args.out_pref + "coloc_results.txt"
-            run_coloc_loop(gwas_sumstats_loop_out_dir, qtl_sumstats_topmed_loop_out,
-                           "chr_bp_ref_alt", properties_internal.p12, coloc_loop_out)
-            #gwas_sumstats_loop_out_dir, qtl_sumstats_topmed_loop_out,
-            #               "chr_bp_ref_alt", args.p12, coloc_loop_out
+            #######################################################
+            #if args.topmed:
+            if properties_internal.topmed == True:
+            #######################################################
+                find_qtls_topmed_out = destination_folder + "qtls_topmed.txt"#args.out_pref + "qtls_topmed.txt"
+                run_find_qtls_topmed(subset_snp_list_out, find_qtls_topmed_out,
+                                     properties_internal.pool, properties_internal.eqtl_dir_topmed)
+                #subset_snp_list_out, find_qtls_topmed_out,
+                #                     args.pool, args.eqtl_dir_topmed
+                
+                tidy_qtls_topmed_out = destination_folder + "qtls_topmed_tidy.txt"#args.out_pref + "qtls_topmed_tidy.txt"
+                run_tidy_qtls_topmed(find_qtls_topmed_out, tidy_qtls_topmed_out)
+                
+                qtl_sumstats_topmed_loop_out = destination_folder + "TOPMed/"#args.out_pref + "TOPMed/"
+                if not os.path.exists(qtl_sumstats_topmed_loop_out):
+                    os.makedirs(qtl_sumstats_topmed_loop_out)
+                
+                run_qtl_sumstats_topmed_loop(
+                    tidy_qtls_topmed_out, qtl_sumstats_topmed_loop_out,
+                    properties_internal.radius, properties_internal.eqtl_all_dir_topmed
+                )
+                #tidy_qtls_topmed_out, qtl_sumstats_topmed_loop_out,
+                 #   args.radius, args.eqtl_all_dir_topmed
+                
+                run_gwas_sumstats_loop(
+                    gwas_sumstats, gwas_sumstats_loop_out_dir + "gwas",
+                    tidy_qtls_topmed_out, "chr_bp_ref_alt",
+                    "variant_id", "chr", properties_internal.ref_file, properties_internal.radius, properties_internal.snp_format,
+                    properties_internal.maf_col, properties_internal.pval_col, properties_internal.snp_col, properties_internal.beta_col,
+                    properties_internal.betavar_col, properties_internal.betasd_col, properties_internal.phenotype_file,
+                    properties_internal.phenotype_type, properties_internal.phenotype_col, properties_internal.case_prop,
+                    properties_internal.phenotype_sd, properties_internal.phenotype_na_string, properties_internal.N
+                )
+                #args.gwas_sumstats, gwas_sumstats_loop_out_dir + "gwas",
+                #    tidy_qtls_topmed_out, "chr_bp_ref_alt",
+                #    "variant_id", "chr", args.ref_file, args.radius, args.snp_format,
+                #    args.maf_col, args.pval_col, args.snp_col, args.beta_col,
+                #    args.betavar_col, args.betasd_col, args.phenotype_file,
+                #    args.phenotype_type, args.phenotype_col, args.case_prop,
+                #    args.phenotype_sd, args.phenotype_na_string, args.N
+                
+                coloc_loop_out = destination_folder + "coloc_results.txt"#args.out_pref + "coloc_results.txt"
+                run_coloc_loop(gwas_sumstats_loop_out_dir, qtl_sumstats_topmed_loop_out,
+                               "chr_bp_ref_alt", properties_internal.p12, coloc_loop_out)
+                #gwas_sumstats_loop_out_dir, qtl_sumstats_topmed_loop_out,
+                #               "chr_bp_ref_alt", args.p12, coloc_loop_out
  ######################################################################################       
         print("\nexecution successfully completed!")
         

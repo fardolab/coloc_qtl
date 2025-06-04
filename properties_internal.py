@@ -1,8 +1,9 @@
-#Run colocalization using GTEx, ROSMAP, and/or TOPMed QTLs
-gtex = True    # Set to True if you want to use GTEx dataset
-rosmap = True  # Set to True if you want to use ROSMAP dataset
-topmed = False  # Set to True if you want to use TOPMed dataset
+# Boolean flag to enable or disable analysis using haQTL method
+haqtl = True #Set to True if you want to analyze with haQTL, else set to False
 
+#Run colocalization using GTEx and/or ROSMAP haQTLs
+gtex = False    # Set to True if you want to use GTEx dataset
+rosmap = True  # Set to True if you want to use ROSMAP dataset
 
 #A file path to your gwas summary statistics file
 gwas_sumstats = "/home/its225/gemini2-7/gazelle_backup/lmsh224/projects/np_phewas/shared/summary_stats_new/hs_Shade_2024.csv"
@@ -30,9 +31,11 @@ ref_file = "./data/snp_list.txt"
 
 # find_qtls_gtex args
 #The directory path with GTEx significant eQTLs
-eqtl_dir_gtex = "/home/its225/gemini2-7/gazelle_backup/data_global/GTEx/GTEx_Analysis_v8_QTLs/GTEx_Analysis_v8_eQTL_Eur/eqtls/"
+#eqtl_dir_gtex = "/home/its225/gemini2-7/gazelle_backup/data_global/GTEx/GTEx_Analysis_v8_QTLs/GTEx_Analysis_v8_eQTL_Eur/eqtls/"
 #The directory path with GTEx significant sQTLs
-sqtl_dir_gtex = "/home/its225/gemini2-7/gazelle_backup/data_global/GTEx/GTEx_Analysis_v8_QTLs/GTEx_Analysis_v8_sQTL_Eur/GTEx_Analysis_v8_sQTL_EUR/"
+#sqtl_dir_gtex = "/home/its225/gemini2-7/gazelle_backup/data_global/GTEx/GTEx_Analysis_v8_QTLs/GTEx_Analysis_v8_sQTL_Eur/GTEx_Analysis_v8_sQTL_EUR/"
+#The directory path with GTEx significant haQTLs
+haqtl_dir_gtex = "/home/its225/coloc_qtl/haQTL/significantPairs.hg38.emp.p.0.005/"
 #Number of threads to use for looking up significant QTLs
 pool = "1"
 
@@ -41,31 +44,28 @@ pool = "1"
 #Radius (basepairs) around top QTL to keep in subset, default = 2e5(200k)
 radius = "2e5"
 #The directory path with GTEx all eQTL results
-eqtl_all_dir_gtex = "/home/its225/gemini2-7/gazelle_backup/data_global/GTEx/GTEx_Analysis_v8_QTLs/GTEx_Analysis_v8_EUR_eQTL_all_associations/"
+#eqtl_all_dir_gtex = "/home/its225/gemini2-7/gazelle_backup/data_global/GTEx/GTEx_Analysis_v8_QTLs/GTEx_Analysis_v8_EUR_eQTL_all_associations/"
 #The directory path with GTEx all sQTL results
-sqtl_all_dir_gtex = "/home/its225/gemini2-7/gazelle_backup/data_global/GTEx/GTEx_Analysis_v8_QTLs/GTEx_Analysis_v8_EUR_sQTL_all_associations/"
+#sqtl_all_dir_gtex = "/home/its225/gemini2-7/gazelle_backup/data_global/GTEx/GTEx_Analysis_v8_QTLs/GTEx_Analysis_v8_EUR_sQTL_all_associations/"
+#The directory path with GTEx all haQTL results
+haqtl_all_dir_gtex = "/home/its225/coloc_qtl/haQTL/all.haqtl/"
 
 
 # find_qtls_rosmap args
 # The directory path with ROSMAP significant eQTLs
-eqtl_dir_rosmap = "/home/its225/gemini2-7/gazelle_backup/data_global/ROSMAP/xQTL_updated_data/sigeQTLs/"
+#eqtl_dir_rosmap = "/home/its225/gemini2-7/gazelle_backup/data_global/ROSMAP/xQTL_updated_data/sigeQTLs/"
 # The directory with ROSMAP significant mQTLs
-mqtl_dir_rosmap = "/home/its225/gemini2-7/gazelle_backup/data_global/ROSMAP/xQTL_updated_data/sigmQTLs/"
-
+#mqtl_dir_rosmap = "/home/its225/gemini2-7/gazelle_backup/data_global/ROSMAP/xQTL_updated_data/sigmQTLs/"
+#The directory path with ROSMAP significant haQTLs
+haqtl_dir_rosmap = "/home/its225/gemini2-7/gazelle_backup/lmsh224/sighaQTLs/"
 
 # qtl_sumstats_rosmap args
 # The directory path with ROSMAP all eQTL results
-eqtl_all_rosmap_dir = "/home/its225/gemini2-7/gazelle_backup/data_global/ROSMAP/xQTL_updated_data/eQTLs/"
+#eqtl_all_rosmap_dir = "/home/its225/gemini2-7/gazelle_backup/data_global/ROSMAP/xQTL_updated_data/eQTLs/"
 # The directory path with ROSMAP all mQTLs results
-mqtl_all_rosmap_dir = "/home/its225/gemini2-7/gazelle_backup/data_global/ROSMAP/xQTL_updated_data/mQTLs/"
-
-# find_qtls_topmed args
-# The directory path with TOPMed significant eQTLs
-eqtl_dir_topmed = "./data/topmed_qtl/"
-
-# qtls_sumstats_topmed_loop args
-# The directory path with ?
-eqtl_all_dir_topmed ="/home/its225/gemini2-7/gazelle_backup/data_global/TOPMed/Omics_qtl_summaries/rnaseq/freeze-1RNA/cis-eqtl/nominal/"
+#mqtl_all_rosmap_dir = "/home/its225/gemini2-7/gazelle_backup/data_global/ROSMAP/xQTL_updated_data/mQTLs/"
+#The directory path with ROSMAP all haQTL results
+haqtl_all_rosmap_dir = "/home/its225/gemini2-7/gazelle_backup/lmsh224/haQTLs/"
 
 # gwas_sumstats_loop args
 # MAF column in gwas_sumstats (could use pandas)
