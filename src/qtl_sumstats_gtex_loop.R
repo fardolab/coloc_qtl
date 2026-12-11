@@ -1,11 +1,20 @@
 #! /usr/bin/Rscript --vanilla
-library(data.table)
-library(argparse)
-library(magrittr)
+#===================================================
+# Subset GTEx QTL file for colocalization analysis
+#===================================================
+suppressPackageStartupMessages({
+  library(data.table)
+  library(arrow)
+  library(argparse)
+  library(magrittr)
+})
+
+
+
 
 parser <- ArgumentParser()
-# properties of file with top QTLs for each phenotype/tissue combo
-parser$add_argument("--qtl_file", "-q")
+# properties of file with top QTLs for each phenotype(or peak)&tissue combo
+parser$add_argument("--qtl_file", "-q", help="a file that contains topQTLs per phenotype_id")
 parser$add_argument("--qtl_col", default = "variant_id")
 parser$add_argument("--chr_col", default = "chr")
 parser$add_argument("--tissue_col", default = "tissue")
@@ -26,26 +35,16 @@ parser$add_argument(
     default = "2e5", 
     help = "radius (basepairs) around top QTL to keep in subset, default = 200k"
 )
-parser$add_argument(
-    "--eqtl_dir", 
-    default = paste0(
-        "/data_global/GTEx/GTEx_Analysis_v8_QTLs/",
-        "GTEx_Analysis_v8_EUR_eQTL_all_associations/"
-    )
-)
-parser$add_argument(
-    "--sqtl_dir", 
-    default = paste0(
-        "/data_global/GTEx/GTEx_Analysis_v8_QTLs/",
-        "GTEx_Analysis_v8_EUR_sQTL_all_associations/"
-    )
-)
-parser$add_argument("--out_prefix", "-o", default = "tmp/GTEx/")
+parser$add_argument("--eqtl_dir", help="directory path with all eqtl summary stats")
+parser$add_argument("--sqtl_dir", help="directory path with all sqtl summary stats")
+parser$add_argument("--out_prefix", "-o")
 args <- parser$parse_args()
+is_haqtl <- as.logical(args$is_haqtl)
 
-#---------------------------
-# QTL file
-#---------------------------
+
+#--------------------------------------------------------------------
+# QTL file that contains topQTLs per phenotype_id 
+#--------------------------------------------------------------------
 qtls <- fread(args$qtl_file)
 
 if (is.integer(qtls[[args$chr_col]])) {
@@ -54,6 +53,7 @@ if (is.integer(qtls[[args$chr_col]])) {
     setnames(qtls, args$chr_col, "chr")
 }
 
+#collects all the args names that is not NULL, and exclude the ones that are listed below
 # loop
 append_if_not_null <- function(cmd, arg) {
     if (!is.null(args[[arg]])) {
@@ -61,13 +61,16 @@ append_if_not_null <- function(cmd, arg) {
     }
     return(cmd)
 }
+#Exclude the ones that are listed below from the cmd
 
 script_args <- names(args)[
-    !(names(args) %in% c(
-        "qtl_file", "qtl_col", "chr_col", "tissue_col", 
-        "qtl_type_col", "out_prefix"
-    ))
+!(names(args) %in% c(
+	"qtl_file", "qtl_col", "chr_col", "tissue_col", 
+	"qtl_type_col", "out_prefix"
+))
 ]
+
+
 
 cmd_args_base <- vector(mode = "character")
 for (arg in script_args) {

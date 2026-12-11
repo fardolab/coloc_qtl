@@ -5,9 +5,14 @@
 # to find QTLs in ROSMAP, TOPMed, and GTEx studies
 #========================================================================
 
-library(data.table)
-library(argparse)
-library(stringi)
+suppressPackageStartupMessages({
+  library(data.table)
+  library(argparse)
+  library(stringi)
+})
+
+
+
 
 parser <- ArgumentParser()
 parser$add_argument("-f", "--file", help = "File with SNP information")
@@ -22,7 +27,7 @@ parser$add_argument("--num_alt_col", default = "V6",
                    help = "number of alt alleles column")
 parser$add_argument("--chrom_col", default = "V1", 
                     help = "chromosome column")
-parser$add_argument("-o", "--out", default = "./data/snp_list.txt",
+parser$add_argument("-o", "--out", default = "./data/snp_reference.txt",
                     help = "output filename")
 args <- parser$parse_args()
 

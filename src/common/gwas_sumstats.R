@@ -4,8 +4,13 @@
 # subset gwas data for coloc analysis
 #=======================================
 
-library(data.table)
-library(argparse)
+suppressPackageStartupMessages({
+  library(data.table)
+  library(argparse)
+})
+
+
+
 
 parser <- ArgumentParser()
 parser$add_argument("--maf_col", default = "MAF")
@@ -29,7 +34,6 @@ parser$add_argument(
 parser$add_argument("--out", "-o")
 parser$add_argument(
     "--snp_file", "-s", 
-    default = "/home/lmsh224/projects/coloc/data/snp_list.txt",
     help = "SNP file that's output of src/common/write_dbsbp_common_list.R"
 )
 
@@ -158,7 +162,7 @@ if (!is.null(gwas[["sdbeta"]])) {
     gwas[, sdbeta := NULL]
 }
 
-# merge with snp_list and subset
+# merge with snp_reference and subset
 gwas <- merge(snps, gwas, by.x = args$snp_format, by.y = args$snpid_col)
 
 qtl_bp <- snps[get(args$qtl_format) == args$qtl, bp]

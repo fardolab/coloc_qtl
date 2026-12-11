@@ -4,10 +4,15 @@
 # Single-variant colocalization analysis
 #===============================================================
 
-library(data.table)
-library(magrittr)
-library(coloc)
-library(argparse)
+suppressPackageStartupMessages({
+  library(data.table)
+  library(magrittr)
+  library(coloc)
+  library(argparse)
+})
+
+
+
 
 parser <- ArgumentParser()
 parser$add_argument("-g", "--gwas", 
@@ -15,7 +20,6 @@ parser$add_argument("-g", "--gwas",
 parser$add_argument("-q", "--qtl", 
                     help="QTL sumstats .Rds file")
 parser$add_argument("-o", "--out",
-                    default = "./coloc_results.txt",
                     help="output file path")
 parser$add_argument("--p12", default = "1e-5", 
                     help="prior probability of colocalization")

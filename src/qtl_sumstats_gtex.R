@@ -1,12 +1,15 @@
 #! /usr/bin/Rscript --vanilla
-
 #===================================================
 # Subset GTEx QTL file for colocalization analysis
 #===================================================
+suppressPackageStartupMessages({
+  library(data.table)
+  library(arrow)
+  library(argparse)
+})
 
-library(data.table)
-library(argparse)
-library(arrow)
+
+
 
 parser <- ArgumentParser()
 parser$add_argument("--maf_col", default = "maf")
@@ -23,38 +26,51 @@ parser$add_argument("--qtl")
 parser$add_argument("--tissue")
 parser$add_argument("--phenotype")
 parser$add_argument("--qtl_type")
-parser$add_argument(
-    "--eqtl_dir", 
-    default = paste0(
-        "/data_global/GTEx/GTEx_Analysis_v8_QTLs/",
-        "GTEx_Analysis_v8_EUR_eQTL_all_associations/"
-    )
-)
-parser$add_argument(
-    "--sqtl_dir", 
-    default = paste0(
-        "/data_global/GTEx/GTEx_Analysis_v8_QTLs/",
-        "GTEx_Analysis_v8_EUR_sQTL_all_associations/"
-    )
-)
+parser$add_argument("--eqtl_dir", help="directory path with all eQTL summary stat files")
+parser$add_argument("--sqtl_dir", help="directory path with all sQTL summary stat file")
 parser$add_argument("--out", "-o")
 args <- parser$parse_args()
+
+
+get_qtl_filename <- function(qtl_dir, tissue, chr = NULL) {
+  if (!is.null(chr) && chr != "") {
+    pattern <- paste0("^", tissue, "\\.(.*)\\.", chr, "\\.parquet$")
+  } else {
+    pattern <- paste0("^", tissue, "\\.(.*)\\.parquet$")
+  }
+
+  files <- list.files(qtl_dir, pattern = pattern, full.names = FALSE)
+
+  if (length(files) == 0) {
+    stop("No matching files found in ", qtl_dir)
+  }
+
+  return(files[1])
+}
+
+get_haqtl_filename <- function(qtl_dir, chr) {
+	pattern <- paste0("^", chr, "\\.(.*)\\.bed$")
+	files <- list.files(qtl_dir, pattern = pattern, full.names = FALSE)
+  if (length(files) == 0) {
+    stop("No matching files found in ", qtl_dir)
+  }
+  return(files[1])
+}
 
 #-------------------------
 # read in parquet file
 #-------------------------
 if (args$qtl_type == "eQTL") {
     qtl_dir <- args$eqtl_dir
-    qtl_file <- paste0(args$tissue, ".v8.EUR.allpairs.", args$chr, ".parquet")
+	qtl_file <- get_qtl_filename(qtl_dir, args$tissue, args$chr)
+	results <- setDT(read_parquet(paste0(qtl_dir, qtl_file)))
 } else if (args$qtl_type == "sQTL") {
     qtl_dir <- args$sqtl_dir
-    qtl_file <- paste0(
-        args$tissue, ".v8.EUR.sqtl_allpairs.", args$chr, ".parquet")
-} else {
+	qtl_file <- get_qtl_filename(qtl_dir, args$tissue, args$chr)
+	results <- setDT(read_parquet(paste0(qtl_dir, qtl_file)))
+}else {
     stop("--qtl_type must be 'eQTL' or 'sQTL'")
 }
-
-results <- setDT(read_parquet(paste0(qtl_dir, qtl_file)))
 
 #----------------------------
 # subset qtl results
@@ -76,25 +92,31 @@ results <- results[
 #-----------------------------
 # prepare output for coloc
 #-----------------------------
+if (args$qtl_type == "eQTL" || args$qtl_type == "sQTL"){
+	# sample size estimated from MAF and MA count
+	N <- results[, round(mean(
+		(get(args$ma_count_col) / get(args$maf_col)), 
+		na.rm = TRUE
+		) / 2)
+	]
+}else{
+	stop("--qtl_type must be 'eQTL' or 'sQTL'")
+}
 
-# sample size estimated from MAF and MA count
-N <- results[, round(mean(
-    (get(args$ma_count_col) / get(args$maf_col)), 
-    na.rm = TRUE
-    ) / 2)
-]
+if (args$qtl_type == "eQTL" || args$qtl_type == "sQTL"){
+	# beta variance from beta SD
+	results[, varbeta := get(args$beta_sd_col)^2]
 
-# beta variance from beta SD
-results[, varbeta := get(args$beta_sd_col)^2]
+	# rename columns for coloc
+	setnames(
+		results,
+		c(args$pval_col, args$maf_col, args$beta_col, args$snpid_col),
+		c("pvalues", "MAF", "beta", "snp")
+	)
 
-# rename columns for coloc
-setnames(
-    results,
-    c(args$pval_col, args$maf_col, args$beta_col, args$snpid_col),
-    c("pvalues", "MAF", "beta", "snp")
-)
+	results <- results[, .(snp, MAF, beta, varbeta, pvalues)]
+}
 
-results <- results[, .(snp, MAF, beta, varbeta, pvalues)]
 
 # write output
 if (!is.null(args$out)) {

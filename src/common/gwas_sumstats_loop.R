@@ -4,10 +4,15 @@
 # colocalization analysis with each.
 #==================================================================
 
-library(data.table)
-library(argparse)
-library(parallel)
-library(stringi)
+suppressPackageStartupMessages({
+  library(data.table)
+  library(argparse)
+  library(parallel)
+  library(stringi)
+})
+
+
+
 
 parser <- ArgumentParser()
 parser$add_argument("--maf_col", default = "MAF")
@@ -29,7 +34,7 @@ parser$add_argument(
 parser$add_argument("--out_prefix", "-o")
 parser$add_argument(
     "--snp_file", "-s", 
-    default = "./data/snp_list.txt",
+    default = "./data/snp_reference.txt",
     help = "SNP file that's output of src/common/write_dbsbp_common_list.R"
 )
 

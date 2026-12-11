@@ -1,39 +1,38 @@
 #! /usr/bin/Rscript --vanilla
-#=====================================
-# Tidy GTEx QTL files
-#=====================================
+#=================================================================================================================
+# Selects one QTL per phenotype_id and tissue combination based on the lowest p-value, and 
+# generates the result output file.
+#=================================================================================================================
 
-library(data.table)
-library(magrittr)
-library(stringi)
-library(argparse)
+suppressPackageStartupMessages({
+  library(data.table)
+  library(magrittr)
+  library(stringi)
+  library(argparse)
+})
+
+
+
 
 parser <- ArgumentParser()
-parser$add_argument("--file", "-f", default = "./tmp/gtex_qtl_test.txt")
-parser$add_argument("--out", "-o", default = "./tmp/gtex_qtl_tidy.txt")
+parser$add_argument("--file", "-f", required = TRUE)
+parser$add_argument("--out", "-o", required = TRUE)
 args <- parser$parse_args()
 
 qtls <- fread(args$file, header = FALSE)
-setnames(
-  qtls, 
-  colnames(qtls), 
-  c("filename", "phenotype_id", "variant_id",	"tss_distance",	"maf",
-    "ma_samples", "ma_count",	"pval_nominal",	"slope", "slope_se",
-    "pval_nominal_threshold", "min_pval_nominal", "pval_beta"
-    )
-)
 
-# create variable for QTL type
+
+setnames(
+qtls, 
+colnames(qtls), 
+c(
+	"filename", "phenotype_id", "variant_id",	"tss_distance",	"maf",
+	"ma_samples", "ma_count",	"pval_nominal",	"slope", "slope_se",
+	"pval_nominal_threshold", "min_pval_nominal", "pval_beta"
+))
 qtls[!(grep("clu", phenotype_id)), qtl_type := "eQTL"]
 qtls[grep("clu", phenotype_id), qtl_type := "sQTL"]
-
-# create variable for tissue type
-qtls[
-  , 
-  tissue := stri_replace_last_fixed(filename, ".v8.EUR.signif_pairs.txt", "")
-]
-
-# create variable for chromosome
+qtls[, tissue := stri_replace_first_regex(filename, "\\..*$", "")]
 qtls[, chr := stri_replace_first_regex(variant_id, "_.*", "")]
 
 # select only the top QTL for each phenotype to keep in output

@@ -1,4 +1,7 @@
 #!/usr/bin/python3
+#=========================================================================================================================================
+# Filters the significant QTL files to include only variants that are also present in the GWAS summary statistics, and output the result.
+#=========================================================================================================================================
 
 import sys
 import argparse
@@ -13,47 +16,30 @@ parser.add_argument(
     nargs = '?', 
     default="./snp_query.csv"
 )
-parser.add_argument(
-    "--eqtl_dir", 
-    default=(
-        "/data_global/GTEx/GTEx_Analysis_v8_QTLs/"
-        "GTEx_Analysis_v8_eQTL_Eur/eqtls/"
-    )
-)
-parser.add_argument(
-    "--sqtl_dir", 
-    default=(
-        "/data_global/GTEx/GTEx_Analysis_v8_QTLs/"
-        "GTEx_Analysis_v8_sQTL_Eur/GTEx_Analysis_v8_sQTL_EUR/"
-    )
-)
-parser.add_argument('-o', '--outfile', default="./gtex_qtl_test.txt")
+
+parser.add_argument("--eqtl_dir", default=None)
+parser.add_argument("--sqtl_dir", default=None)
+parser.add_argument("--haqtl_dir", default=None)
+
+parser.add_argument('-o', '--outfile', required = True)
 parser.add_argument('-p', '--pool', type=int, default=22)
 args = parser.parse_args()
-# snps = [line.strip() for line in args.infile]
 snps = pd.read_csv(args.infile)
 snp_id = snps["chr_bp_ref_alt_b38"]
 
 if len(snp_id) == 0:
     sys.exit("No variant names were entered.")
-
 snp_set = set(snp_id)
-eqtl_dir = args.eqtl_dir
-sqtl_dir = args.sqtl_dir
-eqtl_dir_files = os.listdir(eqtl_dir)
-sqtl_dir_files = os.listdir(sqtl_dir)
-signif_pairs = '.signif_pairs.txt'
+
 
 # remove the 'xgenes' files from the list of files in the directories
-def remove_genes_files(files, suffix):
+def remove_genes_files(files, suffix):#
     x = []
     for file in files:
-        if suffix in file:
+        if suffix not in file:
             x.append(file)
     return x
 
-eqtl_files = remove_genes_files(files = eqtl_dir_files, suffix = signif_pairs)
-sqtl_files = remove_genes_files(files = sqtl_dir_files, suffix = signif_pairs)
 
 def find_qtl_in_file(i, file, snp_set, path):
     out = []
@@ -72,25 +58,45 @@ def collect_result(result):
 
 # create pool and find QTLs in GTEx files
 results = []
-
 if args.pool:
     pool_n = args.pool
 else:
     pool_n = 1
-
 pool = mp.Pool(pool_n)
 
-for i, file in enumerate(eqtl_files):
-    pool.apply_async(find_qtl_in_file, 
-                     args=(i, file, snp_set, eqtl_dir), 
-                     callback=collect_result
-    )
+genes_suffix = 'genes.txt'
+
+if args.haqtl_dir is not None:
+    haqtl_dir = args.haqtl_dir
+    haqtl_dir_files = os.listdir(haqtl_dir)
+    haqtl_files = remove_genes_files(files = haqtl_dir_files, suffix = genes_suffix)#
     
-for i, file in enumerate(sqtl_files):
-    pool.apply_async(find_qtl_in_file, 
-                     args=(i, file, snp_set, sqtl_dir), 
-                     callback=collect_result
-    )
+    for i, file in enumerate(haqtl_files):
+        pool.apply_async(find_qtl_in_file, 
+                         args=(i, file, snp_set, haqtl_dir), 
+                         callback=collect_result
+        )
+
+else:
+    eqtl_dir = args.eqtl_dir
+    sqtl_dir = args.sqtl_dir
+    eqtl_dir_files = os.listdir(eqtl_dir)
+    sqtl_dir_files = os.listdir(sqtl_dir)
+    
+    eqtl_files = remove_genes_files(files = eqtl_dir_files, suffix = genes_suffix)#
+    sqtl_files = remove_genes_files(files = sqtl_dir_files, suffix = genes_suffix)#
+    
+    for i, file in enumerate(eqtl_files):
+        pool.apply_async(find_qtl_in_file, 
+                         args=(i, file, snp_set, eqtl_dir), 
+                         callback=collect_result
+        )
+        
+    for i, file in enumerate(sqtl_files):
+        pool.apply_async(find_qtl_in_file, 
+                         args=(i, file, snp_set, sqtl_dir), 
+                         callback=collect_result
+        )
 
 pool.close()
 

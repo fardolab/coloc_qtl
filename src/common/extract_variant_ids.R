@@ -1,18 +1,22 @@
 #! /usr/bin/Rscript --vanilla
-#=============================================================
-# Input text file with SNP IDs and chromosome as two columns
+#===========================================================================================
+# Input GWAS summary stat file 
 # and output list of SNP IDs and chromosomes.
 # can use an optional p-value threshold
-#=============================================================
+#===========================================================================================
 
-library(data.table)
-library(argparse)
+suppressPackageStartupMessages({
+  library(data.table)
+  library(argparse)
+})
+
+
 
 #---------------------------
 # parse command-line args
 #---------------------------
 parser <- ArgumentParser()
-parser$add_argument("-f", "--file", help = "text file w SNP and chrom cols")
+parser$add_argument("-f", "--file", help = "GWAS summary stat file w SNP and chrom cols")
 parser$add_argument("--snp_col", default = "SNPID", help = "SNP column name")
 parser$add_argument(
     "--snp_format", 
@@ -23,7 +27,7 @@ parser$add_argument(
         "Options are rsID, chr_bp_ref_alt, or chr_bp_ref_alt_b38."
     )
 )
-parser$add_argument("-o", "--out", default = "./snp_list.csv",
+parser$add_argument("-o", "--out", default = "./gwas_snp_list.csv",
                     help = "output filename")
 parser$add_argument(
     "--chrom_col", 

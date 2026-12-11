@@ -2,7 +2,5 @@ data.table
 magrittr
 coloc
 argparse
-parallel
 stringi
 arrow
-

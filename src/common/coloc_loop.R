@@ -1,11 +1,14 @@
 #! /usr/bin/Rscript --vanilla
-library(data.table)
-library(argparse)
+suppressPackageStartupMessages({
+  library(data.table)
+  library(argparse)
+})
+
 
 parser <- ArgumentParser()
-parser$add_argument("-g", "--gwas_dir", default = "tmp/gwas/")
-parser$add_argument("-q", "--qtl_dir", default = "tmp/GTEx/")
-parser$add_argument("--qtl_format", default = "chr_bp_ref_alt_b38")
+parser$add_argument("-g", "--gwas_dir")
+parser$add_argument("-q", "--qtl_dir")
+parser$add_argument("--qtl_format")
 parser$add_argument("--p12", default = "1e-5")
 parser$add_argument("-o", "--out_file")
 args <- parser$parse_args()
@@ -33,5 +36,11 @@ for (gf in gwas_files) {
         )
     }
 }
+
+dt <- fread(args$out_file)
+dt_unique <- unique(dt)
+fwrite(dt_unique, file = args$out_file)
+
+
 
 
