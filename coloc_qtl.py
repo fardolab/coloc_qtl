@@ -151,7 +151,7 @@ if __name__ == '__main__':
         extract_variant_ids_out = destination_folder + "gwas_snp_list.csv"
         run_extract_variant_ids(
             gwas_sumstats, extract_variant_ids_out, properties.snp_col,
-            properties.chrom_col, properties.snp_format, properties.pval_col, properties.max_pvalre
+            properties.chrom_col, properties.snp_format, properties.pval_col, properties.max_pval
         )
         
         subset_snp_list_out = destination_folder + "gwas_subset_snp_list.csv"
