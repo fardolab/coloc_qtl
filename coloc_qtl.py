@@ -139,7 +139,13 @@ if __name__ == '__main__':
                     break
             else:
                 print("Invalid input. Please enter y or n")
-                
+        
+        if not os.path.exists("./data/snp_reference.txt"):
+            subprocess.run(
+                ["bash", "./src/common/generate_snp_ref.sh"],
+                check=True
+            )
+
         print("[2/6] Performing QC and filtering of GWAS variants...")
         extract_variant_ids_out = destination_folder + "gwas_snp_list.csv"
         run_extract_variant_ids(
