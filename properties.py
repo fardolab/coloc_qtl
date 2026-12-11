@@ -15,11 +15,6 @@ pval_col = "P.value"
 max_pval = "1e-5"
 
 
-# Subset_snp_list args
-#The path to the file with SNP info output from ./src/common/write_dbsnp_common_list.R. 
-#Replace the below path ("data/snp_reference.txt") if you changed the default output path in write_dbsnp_common_list.R
-ref_file = "./data/snp_reference.txt"
-
 # find_qtls_gtex args
 #The directory path with GTEx significant eQTLs
 eqtl_dir_gtex = ""
