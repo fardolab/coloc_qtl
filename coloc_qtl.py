@@ -145,7 +145,8 @@ if __name__ == '__main__':
                 ["bash", "./src/common/generate_snp_ref.sh"],
                 check=True
             )
-
+        ref_file = "./data/snp_reference.txt"
+        
         print("[2/6] Performing QC and filtering of GWAS variants...")
         extract_variant_ids_out = destination_folder + "gwas_snp_list.csv"
         run_extract_variant_ids(
@@ -154,7 +155,7 @@ if __name__ == '__main__':
         )
         
         subset_snp_list_out = destination_folder + "gwas_subset_snp_list.csv"
-        run_subset_snp_list(properties.ref_file, extract_variant_ids_out, properties.snp_format,
+        run_subset_snp_list(ref_file, extract_variant_ids_out, properties.snp_format,
                             subset_snp_list_out)
         
         gwas_sumstats_loop_out_dir = destination_folder + "GWAS/"
@@ -186,7 +187,7 @@ if __name__ == '__main__':
         run_gwas_sumstats_loop(
             gwas_sumstats, gwas_sumstats_loop_out_dir + "gwas",
             tidy_qtls_gtex_out, "chr_bp_ref_alt_b38",
-            "variant_id", "chr", properties.ref_file, properties.radius, properties.snp_format,
+            "variant_id", "chr", ref_file, properties.radius, properties.snp_format,
             properties.maf_col, properties.pval_col, properties.snp_col, properties.beta_col,
             properties.betavar_col, properties.betasd_col, properties.phenotype_file,
             properties.phenotype_type, properties.phenotype_col, properties.case_prop,
