@@ -1,5 +1,5 @@
 #A file path to your gwas summary statistics file
-gwas_sumstats = "/home/its225/seagate1/gazelle_backup/lmsh224/projects/np_phewas/shared/summary_stats_new/hs_Shade_2024.csv"
+gwas_sumstats = ""
 
 
 # Extract_variant_ids args 
@@ -22,9 +22,9 @@ ref_file = "./data/snp_reference.txt"
 
 # find_qtls_gtex args
 #The directory path with GTEx significant eQTLs
-eqtl_dir_gtex = "/home/its225/seagate1/gazelle_backup/data_global/GTEx/GTEx_Analysis_v8_QTLs/GTEx_Analysis_v8_eQTL_Eur/eqtls/"
+eqtl_dir_gtex = ""
 #The directory path with GTEx significant sQTLs
-sqtl_dir_gtex = "/home/its225/seagate1/gazelle_backup/data_global/GTEx/GTEx_Analysis_v8_QTLs/GTEx_Analysis_v8_sQTL_Eur/GTEx_Analysis_v8_sQTL_EUR/"
+sqtl_dir_gtex = ""
 #Number of threads to use for looking up significant QTLs
 pool = "1"
 
@@ -33,9 +33,9 @@ pool = "1"
 #Radius (basepairs) around top QTL to keep in subset, default = 2e5(200k)
 radius = "2e5"
 #The directory path with GTEx all eQTL results
-eqtl_all_dir_gtex = "/home/its225/seagate1/gazelle_backup/data_global/GTEx/GTEx_Analysis_v8_QTLs/GTEx_Analysis_v8_EUR_eQTL_all_associations/"
+eqtl_all_dir_gtex = ""
 #The directory path with GTEx all sQTL results
-sqtl_all_dir_gtex = "/home/its225/seagate1/gazelle_backup/data_global/GTEx/GTEx_Analysis_v8_QTLs/GTEx_Analysis_v8_EUR_sQTL_all_associations/"
+sqtl_all_dir_gtex = ""
 
 # gwas_sumstats_loop args
 # MAF column in gwas_sumstats 
@@ -47,7 +47,7 @@ betavar_col = ""
 # Beta SE column in gwas_sumstats 
 betasd_col = "StdErr"
 # The path to the text file with individual phenotype data
-phenotype_file = "/home/its225/seagate1/gazelle_backup/lmsh224/projects/np_phewas/shared/nacc_rosmap_act_np_dichotomized.pheno"
+phenotype_file = ""
 # Type of GWAS phenotype, 'cc' (case/control) or 'quant' (quantitative)
 phenotype_type = "cc"
 # Phenotype column (if phenotype_file used) or phenotype name
