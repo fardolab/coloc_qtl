@@ -1,15 +1,8 @@
 archive/
 tmp/
 results/
-data/eQTL/
-data/sQTL/
-data/haQTL/
-data/temp/
-data/snp_reference.txt
-data/bulk_full_gene_cpgs_cis_qtl.signif_pairs.csv
-data/bulk_full_gene_cpgs_cis_qtl_summary_stats.csv
+data/*
 properties_test.py
-properties.py
 __pycache__/
 bigBedToBed
 dbSnp153Common.bb

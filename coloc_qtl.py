@@ -1,10 +1,13 @@
 #! /usr/bin/python3
-
 import sys
 import os
 import subprocess
-import properties
 from datetime import datetime
+import properties
+#try:
+#    import properties_test as properties
+#except ImportError:
+#    import properties
 
 def update_properties_internal_value(variable, new_value):
     done = False

@@ -46,7 +46,7 @@ if (length(missing)) {
 
 5. Add appropriate values to the variables listed in ./properties.py, and run the following command to execute coloc_qtl:
 ```
-   python3 ./coloc_qtl.py.
+   python3 ./coloc_qtl.py
 
 ```
 6. After execution, the results will be saved in the ./results/coloc_[timestamp]/ directory.
